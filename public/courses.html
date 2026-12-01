@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Courses</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 16px;
+            color: #1B1840
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1.5px solid #D4D2F0;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 12px 0
+        }
+
+        button {
+            padding: 10px 16px;
+            border: 0;
+            border-radius: 10px;
+            background: #4338CA;
+            color: #fff;
+            cursor: pointer
+        }
+
+        button:disabled {
+            background: #9CA3AF;
+            cursor: default
+        }
+
+        .msg {
+            min-height: 20px;
+            color: #4338CA
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Courses</h1>
+        <button id="logout">Log out</button>
+    </header>
+    <p class="msg" id="msg"></p>
+    <div id="list"></div>
+
+    <script>
+        const API = 'https://node-users-courses-crud-n230e8ejq-laith-projects.vercel.app/courses';   // نفس السيرفر. لو الباك إند على دومين تاني حط اللينك الكامل
+        const token = localStorage.getItem('token');
+        if (!token) window.location.href = '/login.html';
+
+        const headers = { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' };
+        const msg = document.getElementById('msg');
+        const list = document.getElementById('list');
+
+        const pick = (d) => Array.isArray(d) ? d : d?.data?.courses || d?.courses || [];
+
+        async function load() {
+            const [all, mine] = await Promise.all([
+                fetch(`${API}/courses`, { headers }),
+                fetch(`${API}/users/me/courses`, { headers })
+            ]);
+            if (all.status === 401 || mine.status === 401) { localStorage.removeItem('token'); return location.href = '/login.html'; }
+
+            const courses = pick(await all.json());
+            const enrolled = new Set(pick(await mine.json()).map((c) => c._id));
+            render(courses, enrolled);
+        }
+
+        function render(courses, enrolled) {
+            list.innerHTML = '';
+            courses.forEach((c) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+
+                const title = document.createElement('strong');
+                title.textContent = c.title;           // عدّل اسم الحقل حسب الـ model عندك
+
+                const btn = document.createElement('button');
+                const done = enrolled.has(c._id);
+                btn.textContent = done ? 'Enrolled' : 'Enroll';
+                btn.disabled = done;
+                btn.onclick = () => enroll(c._id);
+
+                card.append(title, btn);
+                list.append(card);
+            });
+        }
+
+        async function enroll(id) {
+            const res = await fetch(`${API}/courses/${id}/enroll`, { method: 'POST', headers });
+            const data = await res.json().catch(() => ({}));
+            msg.textContent = res.ok ? 'Enrolled successfully!' : (data.message || 'Something went wrong');
+            if (res.ok) load();
+        }
+
+        document.getElementById('logout').onclick = () => {
+            localStorage.removeItem('token');
+            location.href = '/login.html';
+        };
+
+        load().catch(() => (msg.textContent = 'Failed to load courses'));
+    </script>
+</body>
+
+</html>
