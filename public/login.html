@@ -173,7 +173,7 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
 
         localStorage.setItem("token", data.token);
         localStorage.setItem("name", data.name);
-        window.location.href = "/courses.html";
+        window.location.href = "index.html";
     } catch (err) {
         serverError.textContent = err.message || "حصل خطأ، حاول تاني";
         serverError.classList.add("show");
