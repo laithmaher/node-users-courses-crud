@@ -1,5 +1,5 @@
 
-const API_URL = "https://node-users-courses-crud-299qdsqmr-laith-projects.vercel.app/courses'";
+const API_URL = "https://node-users-courses-crud-299qdsqmr-laith-projects.vercel.app/courses";
 const CURRENCY = "جنيه";
 
 // بيانات تجريبية بتظهر لو الـ API لسه مش شغال
