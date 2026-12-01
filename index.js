@@ -24,7 +24,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 
 app.use('/users',userroutes);
-app.use('/courses',courseRoutes);
+app.use('/courses',CourseRoutes);
 
 
 app.use((error, req, res, next) => {
