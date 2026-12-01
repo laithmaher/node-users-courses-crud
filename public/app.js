@@ -1,6 +1,5 @@
-// ====== الإعدادات ======
-// لما الـ backend يشتغل، حط رابط الـ endpoint هنا (مثال: "/api/courses" أو "https://your-api.com/api/courses")
-const API_URL = "/api/courses";
+
+const API_URL = "https://node-users-courses-crud-299qdsqmr-laith-projects.vercel.app/courses'";
 const CURRENCY = "جنيه";
 
 // بيانات تجريبية بتظهر لو الـ API لسه مش شغال
