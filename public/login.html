@@ -144,68 +144,43 @@
 
     <script>
         const API_URL = "https://node-users-courses-crud-n230e8ejq-laith-projects.vercel.app/users/login";
+const API_URL = "http://localhost:5000/users/login";
 
-        const loginView = document.getElementById("loginView");
-        const welcomeView = document.getElementById("welcomeView");
-        const userName = document.getElementById("userName");
-        const serverError = document.getElementById("serverError");
-        const submitBtn = document.getElementById("submitBtn");
+const serverError = document.getElementById("serverError");
+const submitBtn = document.getElementById("submitBtn");
 
+if (localStorage.getItem("token")) {
+    window.location.href = "/index.html";
+}
 
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    serverError.classList.remove("show");
+    submitBtn.disabled = true;
+    submitBtn.textContent = "جاري الدخول...";
 
-
-        function showWelcome(name) {
-            userName.textContent = name;
-            loginView.style.display = "none";
-            welcomeView.style.display = "block";
-        }
-
-        function showLogin() {
-            welcomeView.style.display = "none";
-            loginView.style.display = "block";
-        }
-
-        // لو اليوزر مسجل دخول قبل كده
-        if (localStorage.getItem("token")) {
-            showWelcome(localStorage.getItem("token") || "");
-        }
-
-        document.getElementById("loginForm").addEventListener("submit", async (e) => {
-            e.preventDefault();
-            serverError.classList.remove("show");
-            submitBtn.disabled = true;
-            submitBtn.textContent = "جاري الدخول...";
-
-            try {
-                const res = await fetch(API_URL, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        email: document.getElementById("email").value.trim(),
-                        password: document.getElementById("password").value,
-                    }),
-                });
-                const data = await res.json().catch(() => ({}));
-                if (!res.ok) throw new Error(data.message || "بيانات الدخول غير صحيحة");
-
-                localStorage.setItem("token", data.token);
-                localStorage.setItem("name", data.name);
-                e.target.reset();
-                showWelcome(data.name);
-            } catch (err) {
-                serverError.textContent = err.message || "حصل خطأ، حاول تاني";
-                serverError.classList.add("show");
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.textContent = "دخول";
-            }
+    try {
+        const res = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                email: document.getElementById("email").value.trim(),
+                password: document.getElementById("password").value,
+            }),
         });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.message || "بيانات الدخول غير صحيحة");
 
-        document.getElementById("logoutBtn").addEventListener("click", () => {
-            localStorage.removeItem("token");
-            localStorage.removeItem("name");
-            showLogin();
-        });
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("name", data.name);
+        window.location.href = "/courses.html";
+    } catch (err) {
+        serverError.textContent = err.message || "حصل خطأ، حاول تاني";
+        serverError.classList.add("show");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "دخول";
+    }
+});
     </script>
 </body>
 
