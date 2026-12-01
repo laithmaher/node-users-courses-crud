@@ -54,3 +54,9 @@ input:focus,select:focus{outline:2px solid var(--brand);outline-offset:1px}
 .feature p{color:var(--muted)}
 
 .footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--muted)}
+.footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--muted)}
+.nav nav{align-items:center}
+.user{color:var(--text);font-weight:600}
+.logout{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:6px 14px;font:inherit;cursor:pointer;transition:border-color .2s,color .2s}
+.logout:hover{border-color:#ff6b6b;color:#ff6b6b}
+.footer .container{display:flex;flex-direction:column;align-items:center;gap:14px}
