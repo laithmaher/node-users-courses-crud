@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>أكاديمية الكورسات</title>
+  <meta name="description" content="كورسات برمجة وذكاء اصطناعي بأسعار مناسبة">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav__in">
+      <a class="logo" href="#">أكاديمية<span>.</span></a>
+      <nav>
+        <a href="#courses">الكورسات</a>
+        <a href="#why">ليه احنا</a>
+        <a href="#contact">تواصل</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>اتعلم المهارة اللي هتغيّر شغلك</h1>
+      <p>كورسات عملية بمشاريع حقيقية، وأسعار تناسب الجميع.</p>
+      <a class="btn" href="#courses">شوف الكورسات</a>
+    </div>
+  </section>
+
+  <section id="courses" class="container section">
+    <div class="toolbar">
+      <h2>الكورسات</h2>
+      <div class="controls">
+        <input id="search" type="search" placeholder="ابحث عن كورس...">
+        <select id="sort" aria-label="ترتيب">
+          <option value="default">الترتيب الافتراضي</option>
+          <option value="asc">السعر: الأقل أولاً</option>
+          <option value="desc">السعر: الأعلى أولاً</option>
+        </select>
+      </div>
+    </div>
+    <div id="status" class="status" hidden></div>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section id="why" class="container section features">
+    <div class="feature"><h3>مشاريع عملية</h3><p>كل كورس بينتهي بمشروع تحطه في الـ portfolio.</p></div>
+    <div class="feature"><h3>وصول دائم</h3><p>اشترِ مرة واحدة وارجع للمحتوى في أي وقت.</p></div>
+    <div class="feature"><h3>دعم مباشر</h3><p>اسأل واستلم ردود وفيدباك على شغلك.</p></div>
+  </section>
+
+  <footer id="contact" class="footer">
+    <div class="container">© <span id="year"></span> أكاديمية — جميع الحقوق محفوظة</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
