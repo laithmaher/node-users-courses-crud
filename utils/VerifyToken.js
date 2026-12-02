@@ -12,7 +12,7 @@ module.exports=async (req, res, next) => {
     const { id } = jwt.verify(token,process.env.JWT_SECRET);
     const user = await User.findOne({ _id: id });
     if (!user)
-        return next(new AppError("please provide a token", 404));
+        return next(new AppError("please provide a token", 401));
     req.user=user
     next();
 } 
