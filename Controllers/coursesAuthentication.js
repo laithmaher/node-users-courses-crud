@@ -34,7 +34,7 @@ const createCourse = async (req, res, next) => {
 const deleteCourse = async (req, res, next) => {
     const id = req.params.id;
     if (!id)
-        return next(new AppErrorr('Course_Id is required', 404));
+        return next(new AppError('Course_Id is required', 404));
     const deletedCourse = await Course.findByIdAndDelete(id);
     res.send(deletedCourse);
 };
