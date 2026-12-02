@@ -18,7 +18,7 @@ const signUp = async (req, res, next) => {
 
 const login = async (req, res, next) => {
     const { email, password } = req.body;
-    if (!email || !password) return next(new AppError("",400))
+    if (!email || !password) return next(new AppError("invalid credentials",401))
     const user = await User.findOne({ email }).select('+password');
     if (!user)  return next(new AppError('invalid credentials', 404));
     const isMatch = await user.checkPassword(password);
