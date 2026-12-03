@@ -1,4 +1,11 @@
+const token = localStorage.getItem("token");
+if (!token) window.location.href = "login.html";
 
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  localStorage.removeItem("token");
+  localStorage.removeItem("name");
+  window.location.href = "login.html";
+});
 const API_URL = "https://node-users-courses-crud-299qdsqmr-laith-projects.vercel.app/courses";
 const CURRENCY = "جنيه";
 
