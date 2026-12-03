@@ -6,7 +6,7 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
   localStorage.removeItem("name");
   window.location.href = "login.html";
 });
-const API_URL = "https://node-users-courses-crud-11q1-9p6tu1fz4-laith-projects.vercel.app/courses";
+const API_URL = "https://node-users-courses-crud-299qdsqmr-laith-projects.vercel.app/courses";
 const CURRENCY = "جنيه";
 
 const $ = (s) => document.querySelector(s);
